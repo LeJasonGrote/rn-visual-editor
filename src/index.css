@@ -1,0 +1,402 @@
+/* ─── Design tokens ─────────────────────────────────────────────── */
+
+:root {
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, "Cascadia Code",
+    "Roboto Mono", monospace;
+
+  /* Palette */
+  --color-bg: #ffffff;
+  --color-bg-muted: #f8f9fa;
+  --color-bg-subtle: #f1f3f5;
+  --color-bg-canvas: #eef0f2;
+
+  --color-border: #e4e6eb;
+  --color-border-strong: #d1d5db;
+  --color-border-focus: #2563eb;
+
+  --color-text: #1f2328;
+  --color-text-muted: #5c6370;
+  --color-text-subtle: #8a909a;
+  --color-text-inverse: #ffffff;
+
+  --color-brand: #0f75bc;
+  --color-brand-hover: #0c5f99;
+  --color-brand-soft: #e6f1fb;
+
+  --color-success: #188a4c;
+  --color-success-soft: #e4f6ec;
+  --color-danger: #bd0f1e;
+  --color-danger-soft: #fde7e9;
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 2px 6px rgba(16, 24, 40, 0.08),
+    0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.12),
+    0 4px 8px rgba(16, 24, 40, 0.06);
+
+  /* Focus ring */
+  --ring: 0 0 0 3px rgba(37, 99, 235, 0.18);
+
+  /* Sizes */
+  --control-h: 30px;
+  --control-h-sm: 26px;
+
+  color-scheme: light;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Base element resets ───────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  /* Override Vite default `display: flex; place-items: center` which
+     would center #root and break the full-height editor layout. */
+  display: block;
+}
+
+/* Intentionally do not style raw <button>/<a> globally — the editor UI
+   sets its own styles per component, and global styles would leak into
+   the rendered phone-frame preview. */
+
+/* ─── Scrollbars (editor chrome only, not preview) ─────────────── */
+
+.editor-scroll::-webkit-scrollbar,
+.property-panel::-webkit-scrollbar,
+.tree-panel::-webkit-scrollbar,
+.screen-browser-list::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.editor-scroll::-webkit-scrollbar-thumb,
+.property-panel::-webkit-scrollbar-thumb,
+.tree-panel::-webkit-scrollbar-thumb,
+.screen-browser-list::-webkit-scrollbar-thumb {
+  background: #d0d4da;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.editor-scroll::-webkit-scrollbar-thumb:hover,
+.property-panel::-webkit-scrollbar-thumb:hover,
+.tree-panel::-webkit-scrollbar-thumb:hover,
+.screen-browser-list::-webkit-scrollbar-thumb:hover {
+  background: #b8bdc5;
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+/* ─── Editor button system ─────────────────────────────────────── */
+
+.ed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--control-h);
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 500 13px/1 var(--font-sans);
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease,
+    box-shadow 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+.ed-btn:hover:not(:disabled) {
+  background: var(--color-bg-muted);
+  border-color: #b6bcc5;
+}
+.ed-btn:active:not(:disabled) {
+  background: var(--color-bg-subtle);
+}
+.ed-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-color: var(--color-border-focus);
+}
+.ed-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ed-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+}
+.ed-btn--ghost:hover:not(:disabled) {
+  background: var(--color-bg-subtle);
+  border-color: transparent;
+}
+
+.ed-btn--primary {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-text-inverse);
+}
+.ed-btn--primary:hover:not(:disabled) {
+  background: var(--color-brand-hover);
+  border-color: var(--color-brand-hover);
+}
+.ed-btn--primary:active:not(:disabled) {
+  background: #0a507f;
+  border-color: #0a507f;
+}
+
+.ed-btn--secondary {
+  background: var(--color-brand-soft);
+  border-color: transparent;
+  color: var(--color-brand);
+}
+.ed-btn--secondary:hover:not(:disabled) {
+  background: #d3e6f6;
+}
+
+.ed-btn--icon {
+  width: var(--control-h);
+  padding: 0;
+}
+
+/* ─── Editor input system ──────────────────────────────────────── */
+
+.ed-input {
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 10px;
+  font: 400 13px/1 var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.ed-input:hover:not(:disabled) {
+  border-color: #b6bcc5;
+}
+.ed-input:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--ring);
+}
+.ed-input::placeholder {
+  color: var(--color-text-subtle);
+}
+.ed-input--mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.ed-select {
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 28px 0 10px;
+  font: 400 13px/1 var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235c6370' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 12px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.ed-select:hover {
+  border-color: #b6bcc5;
+}
+.ed-select:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--ring);
+}
+
+/* ─── Color field ──────────────────────────────────────────────── */
+
+.ed-color {
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--control-h);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  flex: 1;
+  min-width: 0;
+}
+.ed-color:hover {
+  border-color: #b6bcc5;
+}
+.ed-color:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--ring);
+}
+
+.ed-color__swatch {
+  position: relative;
+  width: 40px;
+  flex-shrink: 0;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, #d9dde3 25%, transparent 25%),
+    linear-gradient(-45deg, #d9dde3 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d9dde3 75%),
+    linear-gradient(-45deg, transparent 75%, #d9dde3 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+  border-right: 1px solid var(--color-border);
+}
+.ed-color__swatch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--swatch, #000);
+}
+.ed-color__swatch input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ed-color__hex {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: 400 12px/1 var(--font-mono);
+  color: var(--color-text);
+  text-transform: lowercase;
+}
+.ed-color__hex::placeholder {
+  color: var(--color-text-subtle);
+}
+
+/* ─── Property panel field row ─────────────────────────────────── */
+
+.pp-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pp-field__label {
+  width: 96px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-feature-settings: "tnum" 1;
+}
+.pp-field__control {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Section header */
+.pp-section {
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+}
+.pp-section:first-of-type {
+  border-top: none;
+}
+.pp-section__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0 8px;
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font: 600 11px/1 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  user-select: none;
+}
+.pp-section__header:hover {
+  color: var(--color-text);
+}
+.pp-section__chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.15s ease;
+  color: var(--color-text-subtle);
+  flex-shrink: 0;
+}
+.pp-section__chevron--open {
+  transform: rotate(90deg);
+}
+.pp-section__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 0 4px;
+}
+
+/* ─── Toast animation ──────────────────────────────────────────── */
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ─── Media / reduced motion ───────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

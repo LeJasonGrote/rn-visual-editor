@@ -1,0 +1,31 @@
+import React from 'react';
+import { SafeAreaView, View, TextInput } from 'react-native';
+import { classes } from '../../styles/classes';
+import IsnText from '../../components/custom/IsnText';
+
+const LoginScreen: React.FC = () => {
+  return (
+    <SafeAreaView style={[classes.backgroundWhite, classes.fullScreen]}>
+      <View style={[classes.flex1, classes.padding5p, classes.justifyContentCenter]}>
+        <IsnText type="TITLE_LOGIN" style={[classes.marginBottom32]}>Welcome Back</IsnText>
+        <IsnText type="BODY_REGULAR" style={[classes.marginBottom24, classes.textColorDarkGrey]}>
+          Sign in to continue to your account
+        </IsnText>
+        <View style={[classes.inputContainerCommon, classes.inputContainer, classes.marginBottom16]}>
+          <TextInput style={[classes.inputCommon, classes.input, classes.paddingHorizontal16]} placeholder="Email" />
+        </View>
+        <View style={[classes.inputContainerCommon, classes.inputContainer, classes.marginBottom24]}>
+          <TextInput style={[classes.inputCommon, classes.input, classes.paddingHorizontal16]} placeholder="Password" />
+        </View>
+        <View style={[classes.buttonBlue, classes.buttonStyle, classes.borderRadius5, classes.centered]}>
+          <IsnText type="BODY_SEMI_BOLD" style={[classes.textColorWhite]}>Sign In</IsnText>
+        </View>
+        <View style={[classes.marginTop16, classes.centered]}>
+          <IsnText type="BODY_REGULAR" style={[classes.textColorIsnBlue]}>Forgot Password?</IsnText>
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+};
+
+export default LoginScreen;

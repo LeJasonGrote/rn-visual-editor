@@ -1,0 +1,119 @@
+/* CSS reset and React Native default overrides for HTML rendering */
+
+/* Load Source Sans Pro — the app's primary font */
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+
+/* Box-sizing reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Default font for the phone frame */
+.phone-frame,
+.phone-frame * {
+  font-family: 'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, sans-serif;
+}
+
+/* Smooth hover/select transitions on all rendered elements */
+[data-rn-view],
+[data-rn-text],
+[data-rn-scrollview],
+[data-rn-safearea],
+[data-rn-touchable],
+[data-rn-input],
+img,
+hr {
+  transition: outline 0.1s;
+}
+
+/* RN View defaults (flex column, stretch, no shrink) */
+[data-rn-view] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex-shrink: 0;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+}
+
+/* RN Text defaults (block, not flex) */
+[data-rn-text] {
+  display: block;
+}
+
+/* RN ScrollView */
+[data-rn-scrollview] {
+  overflow: auto;
+}
+
+/* RN SafeAreaView (simulated iPhone safe areas) */
+[data-rn-safearea] {
+  padding: 44px 0 34px 0;
+}
+
+/* RN Touchable / Pressable */
+[data-rn-touchable] {
+  cursor: pointer;
+}
+
+/* RN TextInput — bare fallback for unmapped inputs */
+[data-rn-input] {
+  display: block;
+  border: 1px solid #D5D5D5;
+  border-radius: 5px;
+  padding: 12px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  font-family: 'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, sans-serif;
+}
+
+/* Editor selection overlay */
+.editor-selected {
+  outline: 2px solid #0F75BC;
+}
+
+/* Editor hover overlay */
+.editor-hovered {
+  outline: 1px dashed #0F75BC44;
+}
+
+/* Phone frame container */
+/* Home proxy: hide horizontal scrollbar on filter strip (matches app scroll view). */
+.home-proxy-filter-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.phone-frame {
+  width: 390px;
+  min-width: 390px;
+  min-height: 844px;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #fff;
+  position: relative;
+  margin: 20px auto;
+  flex-shrink: 0;
+  box-shadow:
+    0 2px 4px rgba(16, 24, 40, 0.04),
+    0 20px 48px rgba(16, 24, 40, 0.14),
+    0 0 0 1px rgba(16, 24, 40, 0.08);
+}
+
+/* Divider (HR) */
+hr {
+  height: 1px;
+  background: #E9E9E9;
+  border: none;
+  width: 100%;
+  margin: 0;
+}
+
+/* Toast animation */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

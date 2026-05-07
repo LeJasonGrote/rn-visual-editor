@@ -1,0 +1,62 @@
+import React from 'react';
+import { SafeAreaView, View, TouchableOpacity, ScrollView } from 'react-native';
+import { classes } from '../../styles/classes';
+import IsnText from '../../components/custom/IsnText';
+
+const SettingsScreen: React.FC = () => {
+  return (
+    <SafeAreaView style={[classes.backgroundWhite, classes.fullScreen]}>
+      <View style={[classes.paddingHorizontal16, classes.paddingVertical12, classes.borderBottomWidth1, classes.borderBottomColorLighterGrey]}>
+        <IsnText type="TITLE_SEMI_BOLD">Settings</IsnText>
+      </View>
+      <ScrollView style={[classes.flex1]}>
+        <View style={[classes.paddingVertical8]}>
+          <View style={[classes.paddingHorizontal16, classes.paddingVertical8]}>
+            <IsnText type="LABEL_SEMI_BOLD" style={[classes.textColorDarkGrey]}>ACCOUNT</IsnText>
+          </View>
+          <TouchableOpacity style={[classes.flexDirectionRow, classes.justifyContentSpaceBetween, classes.alignItemsCenter, classes.paddingHorizontal16, classes.paddingVertical12, classes.backgroundWhite]}>
+            <IsnText type="BODY_REGULAR">Profile Information</IsnText>
+            <IsnText type="BODY_REGULAR" style={[classes.textColorDarkGrey]}>›</IsnText>
+          </TouchableOpacity>
+          <TouchableOpacity style={[classes.flexDirectionRow, classes.justifyContentSpaceBetween, classes.alignItemsCenter, classes.paddingHorizontal16, classes.paddingVertical12, classes.backgroundWhite]}>
+            <IsnText type="BODY_REGULAR">Change Password</IsnText>
+            <IsnText type="BODY_REGULAR" style={[classes.textColorDarkGrey]}>›</IsnText>
+          </TouchableOpacity>
+          <TouchableOpacity style={[classes.flexDirectionRow, classes.justifyContentSpaceBetween, classes.alignItemsCenter, classes.paddingHorizontal16, classes.paddingVertical12, classes.backgroundWhite]}>
+            <IsnText type="BODY_REGULAR">Notifications</IsnText>
+            <IsnText type="BODY_REGULAR" style={[classes.textColorDarkGrey]}>›</IsnText>
+          </TouchableOpacity>
+        </View>
+        <View style={[classes.paddingVertical8]}>
+          <View style={[classes.paddingHorizontal16, classes.paddingVertical8]}>
+            <IsnText type="LABEL_SEMI_BOLD" style={[classes.textColorDarkGrey]}>PREFERENCES</IsnText>
+          </View>
+          <TouchableOpacity style={[classes.flexDirectionRow, classes.justifyContentSpaceBetween, classes.alignItemsCenter, classes.paddingHorizontal16, classes.paddingVertical12, classes.backgroundWhite]}>
+            <IsnText type="BODY_REGULAR">Calendar View</IsnText>
+            <IsnText type="BODY_REGULAR" style={[classes.textColorDarkGrey]}>Week</IsnText>
+          </TouchableOpacity>
+          <TouchableOpacity style={[classes.flexDirectionRow, classes.justifyContentSpaceBetween, classes.alignItemsCenter, classes.paddingHorizontal16, classes.paddingVertical12, classes.backgroundWhite]}>
+            <IsnText type="BODY_REGULAR">Default Map App</IsnText>
+            <IsnText type="BODY_REGULAR" style={[classes.textColorDarkGrey]}>Apple Maps</IsnText>
+          </TouchableOpacity>
+        </View>
+        <View style={[classes.paddingVertical8]}>
+          <View style={[classes.paddingHorizontal16, classes.paddingVertical8]}>
+            <IsnText type="LABEL_SEMI_BOLD" style={[classes.textColorDarkGrey]}>ABOUT</IsnText>
+          </View>
+          <View style={[classes.flexDirectionRow, classes.justifyContentSpaceBetween, classes.paddingHorizontal16, classes.paddingVertical12]}>
+            <IsnText type="BODY_REGULAR">App Version</IsnText>
+            <IsnText type="BODY_REGULAR" style={[classes.textColorDarkGrey]}>3.2.1</IsnText>
+          </View>
+        </View>
+        <View style={[classes.padding16, classes.marginTop16]}>
+          <TouchableOpacity style={[classes.outlineButton, { borderColor: '#BD0F1E' }]}>
+            <IsnText type="BODY_SEMI_BOLD" style={[classes.textColorRed]}>Sign Out</IsnText>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default SettingsScreen;

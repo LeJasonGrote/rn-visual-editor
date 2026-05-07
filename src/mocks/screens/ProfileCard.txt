@@ -1,0 +1,64 @@
+import React from 'react';
+import { SafeAreaView, View, Image, TouchableOpacity, ScrollView } from 'react-native';
+import { classes } from '../../styles/classes';
+import IsnText from '../../components/custom/IsnText';
+
+const ProfileCard: React.FC = () => {
+  return (
+    <SafeAreaView style={[classes.backgroundLightGrey, classes.fullScreen]}>
+      <ScrollView style={[classes.flex1]}>
+        <View style={[classes.backgroundBlue500, classes.paddingVertical20, classes.paddingHorizontal16, classes.alignItemsCenter]}>
+          <View style={[classes.width85, classes.height85, classes.borderRadius100, classes.backgroundWhite, classes.centered, classes.marginBottom12]}>
+            <IsnText type="HEADLINE">JV</IsnText>
+          </View>
+          <IsnText type="TITLE_SEMI_BOLD" style={[classes.textColorWhite]}>Jason Vega</IsnText>
+          <IsnText type="BODY_REGULAR" style={[classes.textColorWhite, { opacity: 0.8 }]}>Inspector #1042</IsnText>
+        </View>
+
+        <View style={[classes.flexDirectionRow, classes.flexWrap, classes.padding16, classes.flexGap8]}>
+          <View style={[classes.backgroundStatusCompleted, classes.borderRadius8, classes.paddingVertical4, classes.paddingHorizontal12, classes.borderWidth1, classes.borderColorGreen100]}>
+            <IsnText type="SUB_BODY_SEMI_BOLD" style={[classes.textColorStatusCompleted]}>Completed: 127</IsnText>
+          </View>
+          <View style={[classes.backgroundVeryLightBlue, classes.borderRadius8, classes.paddingVertical4, classes.paddingHorizontal12, classes.borderWidth1, classes.borderColorBlue100]}>
+            <IsnText type="SUB_BODY_SEMI_BOLD" style={[classes.textColorStatusScheduled]}>Scheduled: 8</IsnText>
+          </View>
+          <View style={[classes.backgroundStatusCancelled, classes.borderRadius8, classes.paddingVertical4, classes.paddingHorizontal12, classes.borderWidth1, classes.borderColorYellow800]}>
+            <IsnText type="SUB_BODY_SEMI_BOLD" style={[classes.textColorStatusCancelled]}>Cancelled: 3</IsnText>
+          </View>
+        </View>
+
+        <View style={[classes.backgroundWhite, classes.borderRadius10, classes.marginHorizontal16, classes.marginBottom16, classes.padding16]}>
+          <IsnText type="SUB_TITLE_SEMI_BOLD" style={[classes.marginBottom12]}>Contact Information</IsnText>
+          <View style={[classes.flexDirectionRow, classes.marginBottom8]}>
+            <IsnText type="BODY_REGULAR" style={[classes.textColorDarkGrey, classes.width100]}>Email</IsnText>
+            <IsnText type="BODY_SEMI_BOLD">jason@example.com</IsnText>
+          </View>
+          <View style={[classes.flexDirectionRow, classes.marginBottom8]}>
+            <IsnText type="BODY_REGULAR" style={[classes.textColorDarkGrey, classes.width100]}>Phone</IsnText>
+            <IsnText type="BODY_SEMI_BOLD">(555) 123-4567</IsnText>
+          </View>
+          <View style={[classes.flexDirectionRow]}>
+            <IsnText type="BODY_REGULAR" style={[classes.textColorDarkGrey, classes.width100]}>Region</IsnText>
+            <IsnText type="BODY_SEMI_BOLD">Austin, TX</IsnText>
+          </View>
+        </View>
+
+        <View style={[classes.backgroundWhite, classes.borderRadius10, classes.marginHorizontal16, classes.marginBottom16, classes.padding16]}>
+          <IsnText type="SUB_TITLE_SEMI_BOLD" style={[classes.marginBottom12]}>Upcoming Inspection</IsnText>
+          <View style={[classes.flexDirectionRow, classes.justifyContentSpaceBetween, classes.marginBottom8]}>
+            <IsnText type="BODY_SEMI_BOLD">123 Oak Street</IsnText>
+            <View style={[classes.backgroundVeryLightBlue, classes.borderRadius4, classes.paddingVertical2, classes.paddingHorizontal8]}>
+              <IsnText type="SUB_BODY_SEMI_BOLD" style={[classes.textColorStatusScheduled]}>9:00 AM</IsnText>
+            </View>
+          </View>
+          <IsnText type="SUB_BODY_REGULAR">Full Home Inspection - 2,400 sq ft</IsnText>
+          <TouchableOpacity style={[classes.buttonBlue, classes.buttonStyle, classes.borderRadius5, classes.centered, classes.marginTop12]}>
+            <IsnText type="BODY_SEMI_BOLD" style={[classes.textColorWhite]}>View Details</IsnText>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default ProfileCard;
